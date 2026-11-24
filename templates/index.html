@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Investe +</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Investe +</h1>
+        <p>Simule seus investimentos e acompanhe seu patrimônio.</p>
+    </header>
+
+    <main>
+
+        <!-- CALCULADORA -->
+        <section class="calculadora">
+
+            <h2>Simulador de investimentos</h2>
+
+            <form id="form-calculadora">
+
+                <label for="aporte-inicial">Investimento inicial (R$)</label>
+                <input type="number" id="aporte-inicial" min="0" step="0.01" required>
+
+                <label for="aporte-mensal">Aporte mensal (R$)</label>
+                <input type="number" id="aporte-mensal" min="0" step="0.01" required>
+
+                <label for="taxa">Taxa de juros (%)</label>
+                <input type="number" id="taxa" min="0" step="0.01" required>
+
+                <label for="periodicidade">Periodicidade da taxa</label>
+                <select id="periodicidade">
+                    <option value="mensal">Mensal</option>
+                    <option value="anual">Anual</option>
+                </select>
+
+                <label for="periodo">Período</label>
+                <input type="number" id="periodo" min="1" step="1" required>
+
+                <select id="unidade-periodo">
+                    <option value="meses">Meses</option>
+                    <option value="anos">Anos</option>
+                </select>
+
+                <button type="submit">Calcular investimento</button>
+
+                <!-- OPÇÃO PARA SALVAR -->
+                <div id="opcao-salvar" hidden>
+
+                    <label for="nome-simulacao">Nome da simulação</label>
+
+                    <input
+                        type="text"
+                        id="nome-simulacao"
+                        placeholder="Ex: Minha reserva financeira"
+                    >
+
+                    <button type="button" id="botao-salvar">
+                        Salvar simulação
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- RESULTADOS -->
+        <section class="resultados">
+
+            <h2>Resultado da simulação</h2>
+
+            <div class="resultado-item">
+                <h3>Total investido</h3>
+                <p id="total-investido">R$ 0,00</p>
+            </div>
+
+            <div class="resultado-item">
+                <h3>Juros acumulados</h3>
+                <p id="juros-acumulados">R$ 0,00</p>
+            </div>
+
+            <div class="resultado-item">
+                <h3>Patrimônio final</h3>
+                <p id="patrimonio-final">R$ 0,00</p>
+            </div>
+
+        </section>
+
+
+        <!-- HISTÓRICO DE SIMULAÇÕES -->
+        <section class="historico">
+
+            <h2>Minhas simulações</h2>
+
+            <div id="lista-simulacoes">
+                <p>Carregando simulações...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
